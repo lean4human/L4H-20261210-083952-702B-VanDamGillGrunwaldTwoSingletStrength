@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083952-702B-VanDamGillGrunwaldTwoSingletStrength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Alice and Bob share two copies of the Bell singlet $\\lvert\\psi^-\\rangle=(\\lvert01\\rangle-\\lvert10\\rangle)/\\sqrt2$. Each party has four measurement settings, with four outcomes per setting. Write $P^x_a$ and $R^y_b$ for their outcome projectors and $\\lvert\\Psi\\rangle$ for the shared two-singlet state. The experiment has conditional probabilities\n$$\nQ_{xy}(a,b)=\\langle\\Psi\\vert P^x_a\\otimes R^y_b\\vert\\Psi\\rangle.\n$$\n\nFor a conditional behavior with finitely many settings and outcomes per party, let $\\mu$ range over all probability distributions on pairs of deterministic local response functions $f$ and $g$. At settings $x,y$ the local model $P^\\mu_{xy}$ gives outcome $(a,b)$ the total weight of the pairs with $f(x)=a$ and $g(y)=b$. Under the common setting law $\\sigma=\\alpha\\otimes\\beta$, put $Q_\\sigma(x,y,a,b)=\\sigma(x,y)Q_{xy}(a,b)$ and $P^\\mu_\\sigma(x,y,a,b)=\\sigma(x,y)P^\\mu_{xy}(a,b)$. Define the statistical strength in bits by\n$$\nS^{\\mathrm{UC}}(Q)=\\sup_{\\alpha,\\beta}\\inf_\\mu D_{\\mathrm{KL},2}(Q_{\\alpha\\otimes\\beta}\\Vert P^\\mu_{\\alpha\\otimes\\beta}).\n$$\n\nLet $Q_{\\mathrm{CHSH}}$ be the paper's two-setting, two-outcome CHSH behavior. With binary labels $0,1$ for settings and outcomes, the conditional probability is $(2+\\sqrt2)/8$ when $a\\oplus b=xy$ and $(2-\\sqrt2)/8$ otherwise.\n\nDoes there exist a two-singlet experiment as above involving a joint measurement on the pair of qubits held by at least one party, with\n$$\nS^{\\mathrm{UC}}(Q)>2S^{\\mathrm{UC}}(Q_{\\mathrm{CHSH}})?\n$$",
+          "title": "Van Dam–Gill–Grünwald Conjecture 5 on the statistical strength of two Bell singlets",
+          "value": "This question tests whether joint measurements on two copies of a Bell singlet can yield more evidence against local realism per trial than twice the standard CHSH experiment."
+        },
+        "zh": {
+          "statement": "Alice 和 Bob 共享两份贝尔单态 $\\lvert\\psi^-\\rangle=(\\lvert01\\rangle-\\lvert10\\rangle)/\\sqrt2$。每方有四种测量设置，每种设置有四种结果。用 $P^x_a$ 和 $R^y_b$ 表示双方的结果投影算符，用 $\\lvert\\Psi\\rangle$ 表示共享的两单态张量积态。实验的条件概率为\n$$\nQ_{xy}(a,b)=\\langle\\Psi\\vert P^x_a\\otimes R^y_b\\vert\\Psi\\rangle.\n$$\n\n对任一双方均具有有限设置和结果的条件概率模型，令 $\\mu$ 遍历确定性局域响应函数对 $(f,g)$ 上的全体概率分布。在设置 $x,y$ 下，局域模型 $P^\\mu_{xy}$ 将满足 $f(x)=a$ 且 $g(y)=b$ 的函数对的总权重赋给结果 $(a,b)$。在共同的设置分布 $\\sigma=\\alpha\\otimes\\beta$ 下，令 $Q_\\sigma(x,y,a,b)=\\sigma(x,y)Q_{xy}(a,b)$，$P^\\mu_\\sigma(x,y,a,b)=\\sigma(x,y)P^\\mu_{xy}(a,b)$。以比特计的统计强度定义为\n$$\nS^{\\mathrm{UC}}(Q)=\\sup_{\\alpha,\\beta}\\inf_\\mu D_{\\mathrm{KL},2}(Q_{\\alpha\\otimes\\beta}\\Vert P^\\mu_{\\alpha\\otimes\\beta}).\n$$\n\n令 $Q_{\\mathrm{CHSH}}$ 为论文中每方有两个设置、每个设置有两个结果的 CHSH 条件概率模型。将设置和结果都用 $0,1$ 编号时，满足 $a\\oplus b=xy$ 的结果的条件概率为 $(2+\\sqrt2)/8$，其余为 $(2-\\sqrt2)/8$。\n\n是否存在上述两单态实验，使至少一方对自己持有的两个量子比特作联合测量，且\n$$\nS^{\\mathrm{UC}}(Q)>2S^{\\mathrm{UC}}(Q_{\\mathrm{CHSH}})?\n$$",
+          "title": "Van Dam、Gill 与 Grünwald 猜想 5：两份贝尔单态的统计强度",
+          "value": "本题考察对两份贝尔单态作联合测量时，单次试验反对局域实在论的统计证据能否超过标准 CHSH 实验的两倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wim van Dam",
+          "Richard D. Gill",
+          "Peter D. Grünwald"
+        ],
+        "locator": "arXiv:quant-ph/0307125v2, §VI.D, Conjecture 5, p. 11. §IV.B, Definition 2 (p. 8).",
+        "path": "README.md",
+        "prior_credit": "TrureTuring, D5.S3.QuantumBounds.StatisticalStrengthMagicSquare.result at 1161e97e2525bf5f234321685d4420c8c52f30a4, supplies a witness whose uniform strength exceeds twice the CHSH strength optimized over arbitrary setting laws. Fact 1 yields the product-setting comparison.",
+        "revision": "a2468d133a00c22c4b46b90c14ce29cb090193d9",
+        "sha256": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d"
+      },
+      "state": "preparing",
+      "target_digest": "f51b7b64d5bf00bc81db04e0661af25cc75f525df2d5d25e9fbffac7fddb57f7"
+    }
+  }
 }
