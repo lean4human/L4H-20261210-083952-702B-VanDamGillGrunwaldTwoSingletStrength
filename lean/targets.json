@@ -24,6 +24,30 @@
           "value": "本题考察对两份贝尔单态作联合测量时，单次试验反对局域实在论的统计证据能否超过标准 CHSH 实验的两倍。"
         }
       },
+      "review": {
+        "boundary_cases": "Product marginals and local mixtures include zero weights. Zero quantum mass contributes zero to KL, and positive quantum mass against zero local mass gives positive infinity. A setting of zero weight yields two zero joint masses.",
+        "correspondence": {
+          "conclusion": "Some such experiment has uncorrelated-setting statistical strength strictly greater than twice that of the fixed CHSH behavior in Example 1 and Eq. (5).",
+          "correspondence": "The clauses anchor literal frozen README and Lean passages. The published paper supplies the motivating conjecture and statistical definition, and the target gives a concrete projective realization of its experimental conditions.",
+          "definitions": "Use the conditional behavior from the two-singlet Born rule, the full deterministic-pair simplex, the same product setting law for both joint distributions, and base-two relative entropy from quantum to local.",
+          "hypotheses": "The experiment has two parties, four settings and four nonzero orthogonal outcome projectors per setting at each party. A nonfactorable outcome projector supplies the paper’s joint-measurement witness.",
+          "reviewer": "site-review-GJMyKg1oDx-PHywYwW0zTt-1mA8WFE_1YoKu0NbAuVA",
+          "scope": "This is the existence claim of Conjecture 5 with the fixed CHSH benchmark. The preceding comparison with the best single-singlet experiment and the regularized many-copy question are separate source coordinates.",
+          "source_statement": "The fixed source is van Dam, Gill and Grünwald, arXiv:quant-ph/0307125v2, p. 11, §VI.D, Conjecture 5. Definition 2 and the closing paragraph of §IV.B specify the unqualified strength."
+        },
+        "dependencies": "The frozen target imports Mathlib. The paper’s Eq. (5), Definition 2, Fact 1 and Appendix I identify the source objects. The planned proof separately imports the pinned TrureTuring theorem.",
+        "domains": "Settings and outcomes on the two-singlet side are Fin 4 on both parties, and on the CHSH side they are Fin 2. Projectors are complex matrices on two local qubits, with real probability weights over finite simplices.",
+        "evidence": {
+          "audit_sha256": "ef9434e22be0cfc8974f952016f52702761d8fd0ba7c72c16f873126a6ba0fc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29160458a3a5bd6fb7cb5491af3c13087327a2b33a8e89a5d50ee6e67883a7a3"
+        },
+        "nonvacuity": "Uniform product settings and the full deterministic-strategy simplex are inhabited. The pinned construction supplies valid four-outcome measurements and a nonfactorable Alice projector.",
+        "preparer": "site-publication-a2468d133a00c22c4b46b90c14ce29cb090193d9",
+        "reviewer": "site-review-GJMyKg1oDx-PHywYwW0zTt-1mA8WFE_1YoKu0NbAuVA",
+        "source_sha256": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d",
+        "target_digest": "f51b7b64d5bf00bc81db04e0661af25cc75f525df2d5d25e9fbffac7fddb57f7"
+      },
       "source": {
         "authors": [
           "Wim van Dam",
@@ -36,7 +60,7 @@
         "revision": "a2468d133a00c22c4b46b90c14ce29cb090193d9",
         "sha256": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f51b7b64d5bf00bc81db04e0661af25cc75f525df2d5d25e9fbffac7fddb57f7"
     }
   }
