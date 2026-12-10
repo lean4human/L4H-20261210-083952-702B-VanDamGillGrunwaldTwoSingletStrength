@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In local dimension four, four nonzero orthogonal projectors summing to identity all have rank one. Individual joint Born probabilities can still vanish.",
+      "clause": "experiment-and-born-probabilities",
+      "conclusion": "The Born expression contracts the shared state with the tensor product of the two chosen outcome projectors. Its real part for valid PVMs is the conditional behavior used by the strength.",
+      "definitions": "The singlet has coefficients plus one over square root two at 01 and minus one over square root two at 10. The two factors pair Alice’s first and second qubits with Bob’s corresponding qubits.",
+      "dependencies": "Conjecture 5 fixes pairs of Bell singlets and type 2 × 4 × 4. §II.B and Appendix I give the conditional-probability interpretation, and the matrix operations encode the projective Born rule.",
+      "hypotheses": "Validity universally imposes four nonzero Hermitian idempotents per setting on each party, with distinct projectors multiplying to zero and the sum equal to identity.",
+      "nonvacuity": "Computational basis PVMs exhibit valid measurements in the fixed dimensions. The pinned witness additionally exhibits a genuinely joint projector and the strength bound.",
+      "quantifiers": "One experiment is sought across the two parties. Each of the four settings per party has four outcomes, and the Born rule assigns a probability for every setting and outcome tuple.",
+      "scope_and_credit": "This clause records the source experiment and its PVM realization in the frozen formalization. The later magic-square construction is credited separately to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero or factored outcome cannot serve as the nonfactorability witness. Other settings may be product measurements and both parties may supply witnesses.",
+      "clause": "joint-measurement-witness",
+      "conclusion": "A nonfactorable outcome projector certifies a joint measurement on that party’s two-qubit system, as required by the experiment in the existential conclusion.",
+      "definitions": "Factorization means equality to the Kronecker product of two complex 2 by 2 matrices, with each matrix acting on one qubit in the chosen party’s pair.",
+      "dependencies": "The conjunction in wishpool_target_prop joins vdggValid with vdggJointMeasurement. The latter unfolds vdggProductOperator through the single-qubit complex matrix domain.",
+      "hypotheses": "Both families of measurements satisfy vdggValid. Within those PVMs the jointness witness has to be an actual outcome projector of one of the settings.",
+      "nonvacuity": "The fixed result uses magic_joint, which establishes nonfactorability for Alice’s setting 2 and outcome 0 with the zero-based Lean indices.",
+      "quantifiers": "The disjunction asks for some Alice setting and outcome or some Bob setting and outcome. Failure of factorization quantifies against all pairs of single-qubit operators.",
+      "scope_and_credit": "The paper says joint measurements on the pairs and leaves its operational test informal. The frozen interpretation uses a nonproduct outcome projector on at least one party’s pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mixtures can be point masses or give zero probability to any strategies. A setting pair with zero mass gives zero to every outcome in both joint laws.",
+      "clause": "local-mixtures-and-joint-distributions",
+      "conclusion": "For every outcome and setting tuple, vdggLocalBehavior gives the probability in §II.D and vdggJoint gives the law used on each side of the KL divergence.",
+      "definitions": "The local conditional mass sums exactly the mixture coefficients with both prescribed responses. Multiplying both conditional behaviors by the same product setting law gives the two joint laws.",
+      "dependencies": "The construction uses vdggLocalModel, vdggLocalBehavior, vdggProductLaw and vdggJoint. §II.B and §II.D Eqs. (2) and Appendix I specify the corresponding distributions.",
+      "hypotheses": "Each response depends only on its own party’s setting. Each marginal and each local mixture has nonnegative real weights summing to one, as required by the simplex types.",
+      "nonvacuity": "Finite response functions exist for both instantiated types. Their point masses and the uniform mixture are legal members of the same simplex.",
+      "quantifiers": "The local competitor ranges over every probability distribution on pairs of complete deterministic response functions, with one function assigning outcomes to all settings of each party.",
+      "scope_and_credit": "Appendix I generalizes the same local model to four settings and outcomes. The CHSH benchmark instantiates exactly the same local-model definition with binary indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Atoms with zero quantum probability contribute zero by the multiplicative factor and Lean’s total real operations. Positive quantum mass and zero local mass take the infinite branch.",
+      "clause": "relative-entropy-and-support",
+      "conclusion": "When the support implication holds, the finite sum equals the README sum restricted to positive quantum mass. Failure of the condition gives positive infinity in EReal.",
+      "definitions": "The first argument is the quantum joint distribution and the second is the local joint distribution. Division by the natural logarithm of two changes the log base to two.",
+      "dependencies": "Eq. (6) in §IV.A defines divergence in bits. The Lean support guard and EReal implement the conventions at zero, and vdggStrengthAt passes the arguments in source order.",
+      "hypotheses": "The divergence is applied to joint laws on the same sample space and with common settings. The finite branch requires every positive quantum atom to have positive local mass.",
+      "nonvacuity": "A uniform mixture of deterministic responses assigns positive conditional mass to every outcome pair. With the common setting law it covers the quantum support.",
+      "quantifiers": "The support condition tests every atom z of the finite joint sample space, and the divergence sums the contributions over that space.",
+      "scope_and_credit": "This is the source’s one-trial KL divergence from the quantum law to the local law. The product-marginal optimization is specified in a separate clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The setting simplices include zero weights and deterministic marginals. Uniform marginals form one admissible point of the product domain.",
+      "clause": "uncorrelated-strength-and-order",
+      "conclusion": "The paired suprema and the inner infimum implement Eq. (9). The closing paragraph of §IV.B makes this the strength used on both sides of the conjecture.",
+      "definitions": "Definition 2 writes the outer domain as the uncorrelated setting laws. Each is the product of its two marginals, and each pair of marginals produces such a law.",
+      "dependencies": "The target uses vdggProductLaw, vdggStrengthAt and vdggStrength. Fact 1 relates the uniform, product and arbitrary versions for using the separately pinned proof.",
+      "hypotheses": "The conditional behavior is held fixed during these optimizations, and the same normalized setting-law product is used to form the quantum and local joint distributions.",
+      "nonvacuity": "Both sizes used here are positive, so the uniform marginals and deterministic response mixtures witness the respective domains before either optimization.",
+      "quantifiers": "For each choice of the two independent marginal laws, the inner infimum ranges over every local mixture. The outer supremum ranges over all such marginal pairs.",
+      "scope_and_credit": "The source uses product settings for the unqualified strength of Conjecture 5. The source explicitly requests correlated setting laws in its separate Conjectures 1 and 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exceptional context x=y=1 reverses which outcome pairs have the larger probability. Both values are positive and each context’s four cells sum to one.",
+      "clause": "fixed-chsh-benchmark",
+      "conclusion": "The exact favored and unfavored probabilities are respectively (2+√2)/8 and (2−√2)/8. Applying vdggStrength to this behavior gives the benchmark.",
+      "definitions": "After relabeling the paper’s settings 1 and 2 as 0 and 1, outcomes favor equality in three contexts and inequality in context 1,1. This is the parity test displayed in the README.",
+      "dependencies": "Example 1 Eq. (5), Appendix III.C and Table XIV fix the probabilities. The pinned source_chsh_born and chsh_table identify the same Born computation.",
+      "hypotheses": "The CHSH baseline uses the paper’s fixed conditional distribution in Eq. (5). The target realizes it with the stated Pauli axes and the shared singlet.",
+      "nonvacuity": "The two settings and two outcomes give four contexts, with two cells of each probability in every context. These values yield a genuine conditional probability table.",
+      "quantifiers": "The CHSH behavior is a single fixed conditional table. Each index x, y, a and b takes exactly the two binary values, so the rule covers every cell.",
+      "scope_and_credit": "The paper’s Appendix III.C uses a maximally entangled representative. The Lean singlet realization has the same table, which is the object on which the source strength depends.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with twice the CHSH strength gives no witness. Independence applies to settings, while the local response probabilities and allowed boundary weights retain their full domain.",
+      "clause": "existence-and-strict-comparison",
+      "conclusion": "The target concludes a strict greater-than comparison with the factor two on the CHSH side, preserving the direction of the existential assertion in Conjecture 5.",
+      "definitions": "The left side is the strength of the conditional behavior of that two-singlet experiment, and the right side is twice the same strength functional applied to the fixed CHSH behavior.",
+      "dependencies": "Conjecture 5, p. 11 and the default definition on p. 8 determine the target. By Fact 1, uniform strength is bounded by product strength, and product strength by correlated strength.",
+      "hypotheses": "The witness satisfies both the validity predicate and the joint measurement predicate. The two fixed local dimensions and the measurement cardinalities come from its experiment type.",
+      "nonvacuity": "Pinned result supplies a valid joint-measurement witness whose uniform-setting strength already exceeds twice the correlated-setting strength of CHSH.",
+      "quantifiers": "There is one experiment with valid measurements, a joint measurement witness, and the stated strength comparison. Both strength terms quantify internally over their own setting and mixture domains.",
+      "scope_and_credit": "The authors posed this as Conjecture 5. The later fixed TrureTuring result proves a stronger bound for the same benchmark. The preceding optimal single-singlet question has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29160458a3a5bd6fb7cb5491af3c13087327a2b33a8e89a5d50ee6e67883a7a3",
+  "repository": "lean4human/L4H-20261210-083952-702B-VanDamGillGrunwaldTwoSingletStrength",
+  "reviewer_operation": "site-review-GJMyKg1oDx-PHywYwW0zTt-1mA8WFE_1YoKu0NbAuVA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 5 specifies existence of a two-Bell-singlet experiment, its 2 × 4 × 4 type, joint measurement and a strict factor-two comparison with CHSH. The frozen clauses cover each condition, plus the joint distributions, deterministic local mixture, KL convention and quantifier order inherited from §§II and IV and Appendix I. Example 1, Eq. (5) and Appendix III.C fix the CHSH probabilities. The source describes joint measurement informally. The audited projective realization certifies it with a nonfactorable outcome on a local pair.",
+  "source_digest": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d",
+  "target_id": "proposition"
+}

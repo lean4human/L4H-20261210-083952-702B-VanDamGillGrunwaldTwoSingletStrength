@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Alice and Bob share two copies of the Bell singlet $\\lvert\\psi^-\\rangle=(\\lvert01\\rangle-\\lvert10\\rangle)/\\sqrt2$. Each party has four measurement settings, with four outcomes per setting. Write $P^x_a$ and $R^y_b$ for their outcome projectors and $\\lvert\\Psi\\rangle$ for the shared two-singlet state. The experiment has conditional probabilities\n$$\nQ_{xy}(a,b)=\\langle\\Psi\\vert P^x_a\\otimes R^y_b\\vert\\Psi\\rangle.\n$$",
+      "id": "experiment-and-born-probabilities",
+      "lean_fragment": "dotProduct (star vdggTwoSinglets) ((e.alice x a ⊗ₖ e.bob y b).mulVec vdggTwoSinglets)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint measurement is witnessed by an outcome projector that cannot be written as $A\\otimes B$ for single-qubit operators $A,B$.",
+      "id": "joint-measurement-witness",
+      "lean_fragment": "  (∃ x a, ¬ vdggProductOperator (e.alice x a)) ∨\n    ∃ y b, ¬ vdggProductOperator (e.bob y b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a conditional behavior with finitely many settings and outcomes per party, let $\\mu$ range over all probability distributions on pairs of deterministic local response functions $f$ and $g$. At settings $x,y$ the local model $P^\\mu_{xy}$ gives outcome $(a,b)$ the total weight of the pairs with $f(x)=a$ and $g(y)=b$. Under the common setting law $\\sigma=\\alpha\\otimes\\beta$, put $Q_\\sigma(x,y,a,b)=\\sigma(x,y)Q_{xy}(a,b)$ and $P^\\mu_\\sigma(x,y,a,b)=\\sigma(x,y)P^\\mu_{xy}(a,b)$.",
+      "id": "local-mixtures-and-joint-distributions",
+      "lean_fragment": "  ∑ t, if t.1 x = a ∧ t.2 y = b then μ t else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The divergence is $D_{\\mathrm{KL},2}(q\\Vert p)=\\sum_{z:q(z)>0}q(z)\\log_2(q(z)/p(z))$, with value $+\\infty$ if $p(z)=0<q(z)$.",
+      "id": "relative-entropy-and-support",
+      "lean_fragment": "  if ∀ z, p z = 0 → q z = 0 then\n    ((∑ z, (q z : ℝ) * Real.log ((q z : ℝ) / (p z : ℝ)) / Real.log 2 : ℝ) : EReal)\n  else ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS^{\\mathrm{UC}}(Q)=\\sup_{\\alpha,\\beta}\\inf_\\mu D_{\\mathrm{KL},2}(Q_{\\alpha\\otimes\\beta}\\Vert P^\\mu_{\\alpha\\otimes\\beta}).\n$$",
+      "id": "uncorrelated-strength-and-order",
+      "lean_fragment": "  ⨆ α : stdSimplex NNReal (Fin s), ⨆ β : stdSimplex NNReal (Fin s),\n    vdggStrengthAt q (vdggProductLaw α β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q_{\\mathrm{CHSH}}$ be the paper's two-setting, two-outcome CHSH behavior. With binary labels $0,1$ for settings and outcomes, the conditional probability is $(2+\\sqrt2)/8$ when $a\\oplus b=xy$ and $(2-\\sqrt2)/8$ otherwise.",
+      "id": "fixed-chsh-benchmark",
+      "lean_fragment": "noncomputable def vdggChsh : vdggBehavior 2 2 := fun x y a b =>\n  Real.toNNReal (vdggChshBorn x y a b).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a two-singlet experiment as above involving a joint measurement on the pair of qubits held by at least one party, with\n$$\nS^{\\mathrm{UC}}(Q)>2S^{\\mathrm{UC}}(Q_{\\mathrm{CHSH}})?\n$$",
+      "id": "existence-and-strict-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ e : VdggExperiment, vdggValid e ∧ vdggJointMeasurement e ∧\n    vdggStrength (vdggQuantum e) > 2 * vdggStrength vdggChsh",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2468d133a00c22c4b46b90c14ce29cb090193d9",
+  "reading": {
+    "en": {
+      "contribution": "The target states the conjecture with its literal two-singlet state, local projective measurements, the full simplex of deterministic response mixtures and the paper’s product-setting KL strength in bits.",
+      "credit": "Wim van Dam, Richard D. Gill and Peter D. Grünwald posed Conjecture 5 in the fixed 2004 preprint, published in 2005. The pinned TrureTuring theorem supplies the later formal witness and comparison.",
+      "motivation": "The authors ask whether joint measurements on two Bell singlets yield more than twice the evidence against local realism per trial of the standard CHSH experiment.",
+      "statement": "Alice and Bob share two copies of the Bell singlet $\\lvert\\psi^-\\rangle=(\\lvert01\\rangle-\\lvert10\\rangle)/\\sqrt2$. Each party has four measurement settings, with four outcomes per setting. Write $P^x_a$ and $R^y_b$ for their outcome projectors and $\\lvert\\Psi\\rangle$ for the shared two-singlet state. The experiment has conditional probabilities\n$$\nQ_{xy}(a,b)=\\langle\\Psi\\vert P^x_a\\otimes R^y_b\\vert\\Psi\\rangle.\n$$\n\nFor a conditional behavior with finitely many settings and outcomes per party, let $\\mu$ range over all probability distributions on pairs of deterministic local response functions $f$ and $g$. At settings $x,y$ the local model $P^\\mu_{xy}$ gives outcome $(a,b)$ the total weight of the pairs with $f(x)=a$ and $g(y)=b$. Under the common setting law $\\sigma=\\alpha\\otimes\\beta$, put $Q_\\sigma(x,y,a,b)=\\sigma(x,y)Q_{xy}(a,b)$ and $P^\\mu_\\sigma(x,y,a,b)=\\sigma(x,y)P^\\mu_{xy}(a,b)$. Define the statistical strength in bits by\n$$\nS^{\\mathrm{UC}}(Q)=\\sup_{\\alpha,\\beta}\\inf_\\mu D_{\\mathrm{KL},2}(Q_{\\alpha\\otimes\\beta}\\Vert P^\\mu_{\\alpha\\otimes\\beta}).\n$$\n\nLet $Q_{\\mathrm{CHSH}}$ be the paper's two-setting, two-outcome CHSH behavior. With binary labels $0,1$ for settings and outcomes, the conditional probability is $(2+\\sqrt2)/8$ when $a\\oplus b=xy$ and $(2-\\sqrt2)/8$ otherwise.\n\nDoes there exist a two-singlet experiment as above involving a joint measurement on the pair of qubits held by at least one party, with\n$$\nS^{\\mathrm{UC}}(Q)>2S^{\\mathrm{UC}}(Q_{\\mathrm{CHSH}})?\n$$",
+      "title": "Van Dam–Gill–Grünwald Conjecture 5 on the statistical strength of two Bell singlets"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定两份贝尔单态、每方的投影测量、确定性局域响应混合所成的全概率单纯形，以及论文按独立设置分布优化并以比特计的 KL 强度。",
+      "credit": "Wim van Dam、Richard D. Gill 和 Peter D. Grünwald 在固定的 2004 年预印本提出猜想 5，期刊版发表于 2005 年。后续形式化见证和强度比较归于固定版本的 TrureTuring 定理。",
+      "motivation": "原作者提出，检验两份贝尔单态的联合测量能否使每次试验反驳局域实在论的统计证据超过标准 CHSH 实验的两倍。",
+      "statement": "Alice 和 Bob 共享两份贝尔单态 $\\lvert\\psi^-\\rangle=(\\lvert01\\rangle-\\lvert10\\rangle)/\\sqrt2$。每方有四种测量设置，每种设置有四种结果。用 $P^x_a$ 和 $R^y_b$ 表示双方的结果投影算符，用 $\\lvert\\Psi\\rangle$ 表示共享的两单态张量积态。实验的条件概率为\n$$\nQ_{xy}(a,b)=\\langle\\Psi\\vert P^x_a\\otimes R^y_b\\vert\\Psi\\rangle.\n$$\n\n对任一双方均具有有限设置和结果的条件概率模型，令 $\\mu$ 遍历确定性局域响应函数对 $(f,g)$ 上的全体概率分布。在设置 $x,y$ 下，局域模型 $P^\\mu_{xy}$ 将满足 $f(x)=a$ 且 $g(y)=b$ 的函数对的总权重赋给结果 $(a,b)$。在共同的设置分布 $\\sigma=\\alpha\\otimes\\beta$ 下，令 $Q_\\sigma(x,y,a,b)=\\sigma(x,y)Q_{xy}(a,b)$，$P^\\mu_\\sigma(x,y,a,b)=\\sigma(x,y)P^\\mu_{xy}(a,b)$。以比特计的统计强度定义为\n$$\nS^{\\mathrm{UC}}(Q)=\\sup_{\\alpha,\\beta}\\inf_\\mu D_{\\mathrm{KL},2}(Q_{\\alpha\\otimes\\beta}\\Vert P^\\mu_{\\alpha\\otimes\\beta}).\n$$\n\n令 $Q_{\\mathrm{CHSH}}$ 为论文中每方有两个设置、每个设置有两个结果的 CHSH 条件概率模型。将设置和结果都用 $0,1$ 编号时，满足 $a\\oplus b=xy$ 的结果的条件概率为 $(2+\\sqrt2)/8$，其余为 $(2-\\sqrt2)/8$。\n\n是否存在上述两单态实验，使至少一方对自己持有的两个量子比特作联合测量，且\n$$\nS^{\\mathrm{UC}}(Q)>2S^{\\mathrm{UC}}(Q_{\\mathrm{CHSH}})?\n$$",
+      "title": "Van Dam、Gill 与 Grünwald 猜想 5：两份贝尔单态的统计强度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083952-702B-VanDamGillGrunwaldTwoSingletStrength",
+  "review_scope": {
+    "boundary_cases": "Product marginals and local mixtures include zero weights. Zero quantum mass contributes zero to KL, and positive quantum mass against zero local mass gives positive infinity. A setting of zero weight yields two zero joint masses.",
+    "correspondence": {
+      "conclusion": "Some such experiment has uncorrelated-setting statistical strength strictly greater than twice that of the fixed CHSH behavior in Example 1 and Eq. (5).",
+      "correspondence": "The clauses anchor literal frozen README and Lean passages. The published paper supplies the motivating conjecture and statistical definition, and the target gives a concrete projective realization of its experimental conditions.",
+      "definitions": "Use the conditional behavior from the two-singlet Born rule, the full deterministic-pair simplex, the same product setting law for both joint distributions, and base-two relative entropy from quantum to local.",
+      "hypotheses": "The experiment has two parties, four settings and four nonzero orthogonal outcome projectors per setting at each party. A nonfactorable outcome projector supplies the paper’s joint-measurement witness.",
+      "reviewer": "site-review-GJMyKg1oDx-PHywYwW0zTt-1mA8WFE_1YoKu0NbAuVA",
+      "scope": "This is the existence claim of Conjecture 5 with the fixed CHSH benchmark. The preceding comparison with the best single-singlet experiment and the regularized many-copy question are separate source coordinates.",
+      "source_statement": "The fixed source is van Dam, Gill and Grünwald, arXiv:quant-ph/0307125v2, p. 11, §VI.D, Conjecture 5. Definition 2 and the closing paragraph of §IV.B specify the unqualified strength."
+    },
+    "dependencies": "The frozen target imports Mathlib. The paper’s Eq. (5), Definition 2, Fact 1 and Appendix I identify the source objects. The planned proof separately imports the pinned TrureTuring theorem.",
+    "domains": "Settings and outcomes on the two-singlet side are Fin 4 on both parties, and on the CHSH side they are Fin 2. Projectors are complex matrices on two local qubits, with real probability weights over finite simplices.",
+    "nonvacuity": "Uniform product settings and the full deterministic-strategy simplex are inhabited. The pinned construction supplies valid four-outcome measurements and a nonfactorable Alice projector.",
+    "preparer": "site-publication-a2468d133a00c22c4b46b90c14ce29cb090193d9",
+    "reviewer": "site-review-GJMyKg1oDx-PHywYwW0zTt-1mA8WFE_1YoKu0NbAuVA",
+    "source_sha256": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d",
+    "target_digest": "f51b7b64d5bf00bc81db04e0661af25cc75f525df2d5d25e9fbffac7fddb57f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wim van Dam",
+      "Richard D. Gill",
+      "Peter D. Grünwald"
+    ],
+    "locator": "arXiv:quant-ph/0307125v2, §VI.D, Conjecture 5, p. 11. §IV.B, Definition 2 (p. 8).",
+    "path": "README.md",
+    "prior_credit": "TrureTuring, D5.S3.QuantumBounds.StatisticalStrengthMagicSquare.result at 1161e97e2525bf5f234321685d4420c8c52f30a4, supplies a witness whose uniform strength exceeds twice the CHSH strength optimized over arbitrary setting laws. Fact 1 yields the product-setting comparison.",
+    "revision": "a2468d133a00c22c4b46b90c14ce29cb090193d9",
+    "sha256": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d"
+  },
+  "source_digest": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d",
+  "sources": {
+    "README.md": {
+      "sha256": "96053b6992eadb72f3bb6957abb3106bd1c0e3bc6ef89d1b1750a4faddedb49d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical\nopen scoped BigOperators Kronecker ComplexOrder\n\nabbrev vdggBehavior (s o : ℕ) := Fin s → Fin s → Fin o → Fin o → NNReal\nabbrev vdggSettingLaw (s : ℕ) := stdSimplex NNReal (Fin s × Fin s)\nabbrev vdggLocalModel (s o : ℕ) :=\n  stdSimplex NNReal ((Fin s → Fin o) × (Fin s → Fin o))\n\nnoncomputable def vdggRelativeEntropy {α : Type*} [Fintype α]\n    (q p : α → NNReal) : EReal :=\n  if ∀ z, p z = 0 → q z = 0 then\n    ((∑ z, (q z : ℝ) * Real.log ((q z : ℝ) / (p z : ℝ)) / Real.log 2 : ℝ) : EReal)\n  else ⊤\n\nnoncomputable def vdggLocalBehavior {s o : ℕ}\n    (μ : vdggLocalModel s o) : vdggBehavior s o := fun x y a b =>\n  ∑ t, if t.1 x = a ∧ t.2 y = b then μ t else 0\n\nnoncomputable def vdggProductLaw {s : ℕ}\n    (α β : stdSimplex NNReal (Fin s)) : vdggSettingLaw s :=\n  ⟨fun xy => α xy.1 * β xy.2, (by intro xy; positivity), by\n    calc\n      (∑ xy : Fin s × Fin s, α.val xy.1 * β.val xy.2) =\n          ∑ x, α.val x * ∑ y, β.val y := by\n        simp only [Fintype.sum_prod_type, Finset.mul_sum]\n      _ = 1 := by rw [β.property.2]; simpa using α.property.2⟩\n\nnoncomputable def vdggJoint {s o : ℕ}\n    (σ : vdggSettingLaw s) (q : vdggBehavior s o) :\n    (Fin s × Fin s) × (Fin o × Fin o) → NNReal := fun z =>\n  σ z.1 * q z.1.1 z.1.2 z.2.1 z.2.2\n\nnoncomputable def vdggStrengthAt {s o : ℕ}\n    (q : vdggBehavior s o) (σ : vdggSettingLaw s) : EReal :=\n  ⨅ μ : vdggLocalModel s o,\n    vdggRelativeEntropy (vdggJoint σ q) (vdggJoint σ (vdggLocalBehavior μ))\n\nnoncomputable def vdggStrength {s o : ℕ} (q : vdggBehavior s o) : EReal :=\n  ⨆ α : stdSimplex NNReal (Fin s), ⨆ β : stdSimplex NNReal (Fin s),\n    vdggStrengthAt q (vdggProductLaw α β)\n\nabbrev vdggTwoQubitIndex := Fin 2 × Fin 2\nabbrev vdggTwoQubitOperator := Matrix vdggTwoQubitIndex vdggTwoQubitIndex ℂ\n\nnoncomputable def vdggSingletCoefficient (a b : Fin 2) : ℂ :=\n  if a = 0 ∧ b = 1 then (Real.sqrt 2 : ℂ)⁻¹\n  else if a = 1 ∧ b = 0 then -(Real.sqrt 2 : ℂ)⁻¹ else 0\n\nnoncomputable def vdggTwoSinglets : vdggTwoQubitIndex × vdggTwoQubitIndex → ℂ := fun z =>\n  vdggSingletCoefficient z.1.1 z.2.1 * vdggSingletCoefficient z.1.2 z.2.2\n\ndef vdggIsPVM (P : Fin 4 → vdggTwoQubitOperator) : Prop :=\n  (∀ a, P a ≠ 0 ∧ star (P a) = P a ∧ P a * P a = P a) ∧\n  (∀ a b, a ≠ b → P a * P b = 0) ∧ ∑ a, P a = 1\n\nstructure VdggExperiment where\n  alice : Fin 4 → Fin 4 → vdggTwoQubitOperator\n  bob : Fin 4 → Fin 4 → vdggTwoQubitOperator\n\ndef vdggValid (e : VdggExperiment) : Prop :=\n  (∀ x, vdggIsPVM (e.alice x)) ∧ ∀ y, vdggIsPVM (e.bob y)\n\ndef vdggProductOperator (P : vdggTwoQubitOperator) : Prop :=\n  ∃ A B : Matrix (Fin 2) (Fin 2) ℂ, P = A ⊗ₖ B\n\ndef vdggJointMeasurement (e : VdggExperiment) : Prop :=\n  (∃ x a, ¬ vdggProductOperator (e.alice x a)) ∨\n    ∃ y b, ¬ vdggProductOperator (e.bob y b)\n\nnoncomputable def vdggBorn (e : VdggExperiment) (x y a b : Fin 4) : ℂ :=\n  dotProduct (star vdggTwoSinglets) ((e.alice x a ⊗ₖ e.bob y b).mulVec vdggTwoSinglets)\n\nnoncomputable def vdggQuantum (e : VdggExperiment) : vdggBehavior 4 4 := fun x y a b =>\n  Real.toNNReal (vdggBorn e x y a b).re\n\nnoncomputable def vdggPauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\nnoncomputable def vdggPauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\nnoncomputable def vdggChshAlice (x a : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 + (if a = 0 then 1 else -1 : ℂ) •\n    (if x = 0 then vdggPauliZ else vdggPauliX))\n\nnoncomputable def vdggChshBob (y b : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ :=\n  (1 / 2 : ℂ) • (1 + (if b = 0 then 1 else -1 : ℂ) •\n    (-(Real.sqrt 2 : ℂ)⁻¹ •\n      (if y = 0 then vdggPauliZ + vdggPauliX else vdggPauliZ - vdggPauliX)))\n\nnoncomputable def vdggChshBorn (x y a b : Fin 2) : ℂ :=\n  let ψ := fun z : Fin 2 × Fin 2 => vdggSingletCoefficient z.1 z.2\n  dotProduct (star ψ) ((vdggChshAlice x a ⊗ₖ vdggChshBob y b).mulVec ψ)\n\nnoncomputable def vdggChsh : vdggBehavior 2 2 := fun x y a b =>\n  Real.toNNReal (vdggChshBorn x y a b).re\n\ndef wishpool_target_prop : Prop :=\n  ∃ e : VdggExperiment, vdggValid e ∧ vdggJointMeasurement e ∧\n    vdggStrength (vdggQuantum e) > 2 * vdggStrength vdggChsh\n",
+    "state": "preparing",
+    "target_digest": "f51b7b64d5bf00bc81db04e0661af25cc75f525df2d5d25e9fbffac7fddb57f7"
+  },
+  "target_id": "proposition"
+}
